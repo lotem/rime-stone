@@ -1,0 +1,141 @@
+# Rime schema
+# encoding: utf-8
+
+__include: double_pinyin_st.schema:/
+
+schema:
+  schema_id: stone
+  name: 四通打字机
+  version: "0.1"
+  author:
+    - 居戎氏 <chen.sst@gmail.com>
+  description: |
+    四通双拼＋常用字直出。
+
+    复刻四通打字机的键盘输入法。
+    如图中文双拼刻印键帽在客制化键盘上复用，兼具实用和欣赏价值。
+
+    https://github.com/lotem/alps75
+
+  dependencies:
+    - rime-double-pinyin
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: ["中文", "西文"]
+  - name: full_shape
+    states: ["半角", "全角"]
+  - name: zh_simp
+    # 仅输出简化字
+    reset: 1
+  - name: ascii_punct
+    states: ["。，", "．，"]
+
+simplifier:
+  option_name: zh_simp
+
+punctuator:
+  import_preset: symbols
+  symbols/+:
+    '\`': 子
+    '\1': 下
+    '\2': 也
+    '\3': 年
+    '\4': 发
+    '\5': 可
+    '\6': 会
+    '\7': 主
+    '\8': 动
+    '\9': 工
+    '\0': 能
+    '\q': 就
+    '\w': 他
+    '\e': 要
+    '\r': 大
+    '\t': 这
+    '\y': 人
+    '\u': 中
+    '\i': 国
+    '\o': 时
+    '\p': 出
+    '\a': 于
+    '\s': 和
+    '\d': 了
+    '\f': 在
+    '\g': 一
+    '\h': 的
+    '\j': 是
+    '\k': 不
+    '\l': 有
+    '\;': 地
+    '\''': 过
+    '\z': 对
+    '\x': 作
+    '\c': 生
+    '\v': 个
+    '\b': 上
+    '\n': 为
+    '\m': 以
+    '\,': 来
+    '\.': 到
+    '\/': 分
+    '\-': 产
+    '\=': 而
+    '\[': 说
+    '\]': 种
+    '\\': 面
+
+recognizer:
+  patterns/+:
+    punct: '^/[a-zA-Z0-9]*$|\\[-=\[\]\\;''`,./a-z0-9]'
+
+key_binder:
+  bindings/+:
+    - { when: always, accept: Alt+grave, send_sequence: '\` ' }
+    - { when: always, accept: Alt+1, send_sequence: '\1 ' }
+    - { when: always, accept: Alt+2, send_sequence: '\2 ' }
+    - { when: always, accept: Alt+3, send_sequence: '\3 ' }
+    - { when: always, accept: Alt+4, send_sequence: '\4 ' }
+    - { when: always, accept: Alt+5, send_sequence: '\5 ' }
+    - { when: always, accept: Alt+6, send_sequence: '\6 ' }
+    - { when: always, accept: Alt+7, send_sequence: '\7 ' }
+    - { when: always, accept: Alt+8, send_sequence: '\8 ' }
+    - { when: always, accept: Alt+9, send_sequence: '\9 ' }
+    - { when: always, accept: Alt+0, send_sequence: '\0 ' }
+    - { when: always, accept: Alt+q, send_sequence: '\q ' }
+    - { when: always, accept: Alt+w, send_sequence: '\w ' }
+    - { when: always, accept: Alt+e, send_sequence: '\e ' }
+    - { when: always, accept: Alt+r, send_sequence: '\r ' }
+    - { when: always, accept: Alt+t, send_sequence: '\t ' }
+    - { when: always, accept: Alt+y, send_sequence: '\y ' }
+    - { when: always, accept: Alt+u, send_sequence: '\u ' }
+    - { when: always, accept: Alt+i, send_sequence: '\i ' }
+    - { when: always, accept: Alt+o, send_sequence: '\o ' }
+    - { when: always, accept: Alt+p, send_sequence: '\p ' }
+    - { when: always, accept: Alt+a, send_sequence: '\a ' }
+    - { when: always, accept: Alt+s, send_sequence: '\s ' }
+    - { when: always, accept: Alt+d, send_sequence: '\d ' }
+    - { when: always, accept: Alt+f, send_sequence: '\f ' }
+    - { when: always, accept: Alt+g, send_sequence: '\g ' }
+    - { when: always, accept: Alt+h, send_sequence: '\h ' }
+    - { when: always, accept: Alt+j, send_sequence: '\j ' }
+    - { when: always, accept: Alt+k, send_sequence: '\k ' }
+    - { when: always, accept: Alt+l, send_sequence: '\l ' }
+    - { when: always, accept: Alt+z, send_sequence: '\z ' }
+    - { when: always, accept: Alt+x, send_sequence: '\x ' }
+    - { when: always, accept: Alt+c, send_sequence: '\c ' }
+    - { when: always, accept: Alt+v, send_sequence: '\v ' }
+    - { when: always, accept: Alt+b, send_sequence: '\b ' }
+    - { when: always, accept: Alt+n, send_sequence: '\n ' }
+    - { when: always, accept: Alt+m, send_sequence: '\m ' }
+    - { when: always, accept: Alt+semicolon, send_sequence: '\; ' }
+    - { when: always, accept: Alt+apostrophe, send_sequence: '\'' ' }
+    - { when: always, accept: Alt+comma, send_sequence: '\, ' }
+    - { when: always, accept: Alt+period, send_sequence: '\. ' }
+    - { when: always, accept: Alt+slash, send_sequence: '\/ ' }
+    - { when: always, accept: Alt+minus, send_sequence: '\- ' }
+    - { when: always, accept: Alt+equal, send_sequence: '\= ' }
+    - { when: always, accept: Alt+bracketleft, send_sequence: '\[ ' }
+    - { when: always, accept: Alt+bracketright, send_sequence: '\] ' }
+    - { when: always, accept: Alt+backslash, send_sequence: '\\ ' }
